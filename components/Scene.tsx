@@ -98,12 +98,17 @@ function Globe() {
 export default function Scene() {
   return (
     <div className="scene globe-scene">
-      <Canvas camera={{ position: [0, 0, 5.35], fov: 38 }} dpr={[1, 1.35]} gl={{ antialias: true, alpha: true }}>
+      <Canvas
+        camera={{ position: [0, 0, 5.35], fov: 38 }}
+        dpr={[1, 1.15]}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        fallback={<div className="scene-fallback">3D preview is unavailable on this device.</div>}
+      >
         <ambientLight intensity={1.25} />
         <pointLight position={[3, 3, 4]} intensity={27} color="#41dfff" />
         <pointLight position={[-3, -1, 2]} intensity={18} color="#7860ff" />
         <pointLight position={[0, -3, -3]} intensity={9} color="#00a8ff" />
-        <Stars radius={48} depth={24} count={420} factor={2.2} saturation={0.2} fade speed={0.22} />
+        <Stars radius={48} depth={24} count={260} factor={2.2} saturation={0.2} fade speed={0.22} />
         <Globe />
       </Canvas>
     </div>
