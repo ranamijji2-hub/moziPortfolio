@@ -19,7 +19,7 @@ const rise = {
 
 export default function HomeExperience() {
   const heroRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const globeScale = useTransform(scrollYProgress, [0, 1], [1, 0.72]);
   const globeY = useTransform(scrollYProgress, [0, 1], [0, 100]);
