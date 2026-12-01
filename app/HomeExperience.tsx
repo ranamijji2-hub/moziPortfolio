@@ -74,18 +74,23 @@ export default function HomeExperience() {
           </div>
           <div className="showcase-list">
             {projects.map((project, index) => (
-              <motion.div key={project.slug} className={`showcase-card showcase-${project.accent}`} initial={{ opacity: 0, y: 65 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.75, delay: index * 0.06 }}>
+              <motion.article key={project.slug} className={`showcase-card showcase-${project.accent}`} initial={{ opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.6, delay: index * 0.05 }}>
                 <Link href={`/projects/${project.slug}`} className="showcase-link">
-                  <div className="showcase-visual">
-                    <div className="showcase-visual-grid" />
-                    <div className="showcase-glow" />
-                    <span className="showcase-symbol">{project.symbol}</span>
-                    <span className="showcase-corner">PROJECT / {project.number}</span>
-                    <span className="showcase-open"><ArrowUpRight size={22} /></span>
+                  <div className="showcase-visual image-placeholder" aria-label={`Image placeholder for ${project.title}`}>
+                    <span>PROJECT IMAGE</span>
+                    <small>ADD YOUR IMAGE HERE</small>
                   </div>
-                  <div className="showcase-meta"><div><span className="project-number">0{index + 1} / 04</span><h3>{project.title}</h3><p>{project.type}</p></div><span className="case-link">VIEW CASE STUDY <ArrowUpRight size={15} /></span></div>
+                  <div className="showcase-meta">
+                    <div>
+                      <span className="project-number">0{index + 1} / 04</span>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <div className="project-tech-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                    </div>
+                    <span className="case-link">VIEW PROJECT <ArrowUpRight size={15} /></span>
+                  </div>
                 </Link>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>
