@@ -334,3 +334,46 @@ body{background:#050913;color:var(--ink)}
   .showcase-link { grid-template-columns: minmax(0, 1fr); }
   .showcase-visual.image-placeholder { height: 210px; min-height: 210px; }
 }
+
+
+/* Final compact-tablet/mobile breakpoint: many phone browsers report 680-800 CSS px */
+@media (max-width: 800px) {
+  .topbar { position: relative; height: 68px; padding-inline: 18px; }
+  .menu-toggle { display: inline-flex !important; align-items: center; justify-content: center; width: 42px; height: 42px; }
+  .nav {
+    display: none !important;
+    position: absolute; z-index: 100; top: 100%; left: 0; right: 0;
+    padding: 12px 18px 18px; background: rgba(5,9,19,.99);
+    border-bottom: 1px solid rgba(105,220,246,.22);
+    flex-direction: column; align-items: stretch; gap: 0;
+  }
+  .nav.nav-open { display: flex !important; }
+  .nav a { display: block; padding: 13px 4px; font-size: 14px; border-bottom: 1px solid rgba(135,180,211,.1); }
+  .nav .nav-cta { margin-top: 10px; justify-content: center; }
+  .experience-hero { min-height: 0; }
+  .hero-layout { min-height: 0; grid-template-columns: minmax(0,1fr); gap: 0; padding: 40px 0 62px; }
+  .hero-content { width: 100%; max-width: none; }
+  .hero-overline { margin-top: 30px; }
+  .hero-content h1 { font-size: clamp(54px, 11vw, 76px); }
+  .hero-description { font-size: 14px; line-height: 1.7; }
+  .globe-column { width: 100%; height: min(70vw, 340px); min-height: 250px; margin-top: 10px; }
+  .hero-scroll { bottom: 12px; }
+  .showcase-list { grid-template-columns: minmax(0,1fr) !important; gap: 16px; }
+  .showcase-link { display: grid !important; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) !important; gap: 18px; align-items: center; }
+  .showcase-visual.image-placeholder { height: 190px; min-height: 190px; }
+  .showcase-meta { min-width: 0; padding: 8px 0; }
+  .showcase-meta h3 { font-size: clamp(19px,3vw,25px); }
+  .showcase-meta p { font-size: 12px; line-height: 1.65; }
+  .project-tech-list { gap: 5px; margin-top: 10px; }
+  .project-tech-list span { font-size: 7px; padding: 5px 6px; }
+  .case-link { font-size: 7px; }
+}
+@media (max-width: 560px) {
+  .showcase-link { grid-template-columns: minmax(0,1fr) !important; gap: 10px; }
+  .showcase-visual.image-placeholder { height: 180px; min-height: 180px; }
+  .showcase-meta { padding: 7px 2px 12px; }
+  .showcase-meta h3 { font-size: 23px; }
+  .showcase-meta p { font-size: 12px; }
+  .hero-layout { padding: 36px 0 56px; }
+  .globe-column { height: 300px; min-height: 260px; }
+}
